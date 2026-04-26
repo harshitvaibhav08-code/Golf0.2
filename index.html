@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychological Check-in</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- State 1: Intro -->
+        <div id="intro-view" class="view active smooth-entry">
+            <h1 class="hero-text">Shall We Begin?</h1>
+            <button id="start-btn" class="apple-btn">Yes</button>
+        </div>
+
+        <!-- State 2: Assessment -->
+        <div id="assessment-view" class="view hidden">
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <div class="card smooth-entry" id="question-card">
+                <h2 id="question-title">Question Title</h2>
+                <div class="options-container">
+                    <button class="apple-btn option-btn" data-score="1">1 - Worst</button>
+                    <button class="apple-btn option-btn" data-score="2">2 - Poor</button>
+                    <button class="apple-btn option-btn" data-score="3">3 - Good</button>
+                    <button class="apple-btn option-btn" data-score="4">4 - Best</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- State 3: Analysis -->
+        <div id="analysis-view" class="view hidden">
+            <div class="card smooth-entry">
+                <h2>Analysis</h2>
+                <div class="score-display">
+                    <span id="final-score" class="large-score"></span>
+                    <span id="score-label" class="score-label"></span>
+                </div>
+                
+                <div class="breakdown">
+                    <div class="breakdown-section">
+                        <h3>Strengths</h3>
+                        <ul id="strengths-list"></ul>
+                    </div>
+                    <div class="breakdown-section">
+                        <h3>Care Needed</h3>
+                        <ul id="care-list"></ul>
+                    </div>
+                </div>
+                <button id="restart-btn" class="apple-btn secondary-btn">Retake Assessment</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

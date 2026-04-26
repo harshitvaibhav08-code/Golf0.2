@@ -1,0 +1,240 @@
+:root {
+    --bg-color: #f5f5f7;
+    --card-bg: rgba(255, 255, 255, 0.72);
+    --text-color: #1d1d1f;
+    --accent-color: #0066cc;
+    --accent-hover: #0077ed;
+    --border-color: rgba(255, 255, 255, 0.3);
+    --progress-bg: #e5e5ea;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#app {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.view {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    transition: opacity 0.5s ease;
+}
+
+.view.hidden {
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.view.active {
+    opacity: 1;
+    pointer-events: all;
+    z-index: 1;
+}
+
+/* Animations */
+@keyframes smoothEntry {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.smooth-entry {
+    animation: smoothEntry 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Typography */
+.hero-text {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+}
+
+h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    padding-bottom: 0.5rem;
+}
+
+/* Cards (Glassmorphism) */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+}
+
+/* Buttons */
+.apple-btn {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 980px; /* Pill-shaped */
+    padding: 12px 22px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    font-family: inherit;
+}
+
+.apple-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+.apple-btn:active {
+    transform: scale(0.98);
+}
+
+.apple-btn.secondary-btn {
+    background-color: transparent;
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    margin-top: 2rem;
+    width: 100%;
+}
+
+.apple-btn.secondary-btn:hover {
+    background-color: rgba(0, 102, 204, 0.05);
+}
+
+/* Options Container */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.option-btn {
+    background-color: rgba(0,0,0,0.03);
+    color: var(--text-color);
+    text-align: left;
+    padding: 16px 24px;
+}
+
+.option-btn:hover {
+    background-color: rgba(0,0,0,0.06);
+}
+
+/* Progress Bar */
+.progress-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--progress-bg);
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--accent-color);
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+/* Analysis Styles */
+.score-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2.5rem;
+}
+
+.large-score {
+    font-size: 4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--accent-color);
+}
+
+.score-label {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #86868b;
+}
+
+.breakdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.breakdown ul {
+    list-style: none;
+}
+
+.breakdown li {
+    padding: 0.5rem 0;
+    font-size: 1.05rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.breakdown li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--accent-color);
+}
+
+@media (max-width: 600px) {
+    .breakdown {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    .hero-text {
+        font-size: 2.5rem;
+    }
+}
